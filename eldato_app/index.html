@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eldato App</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="phone">
+    <section class="screen active" id="splash">
+      <div class="star star1"></div><div class="star star2"></div>
+      <div class="logo-mark">
+  <img src="logo.png" alt="Logo de Eldato" style="width: 100%; height: auto;">
+</div>
+      <p>Carpinteros cercanos, rápidos y confiables</p>
+      <button onclick="go('login')">Comenzar</button>
+    </section>
+
+    <section class="screen" id="login">
+      <h2>Bienvenido</h2>
+      <p class="muted">Ingresa para solicitar o prestar servicios de carpintería.</p>
+      <input placeholder="Correo electrónico" value="cliente@eldato.cl" />
+      <input placeholder="Contraseña" type="password" value="123456" />
+      <button onclick="go('home')">Entrar como cliente</button>
+      <button class="secondary" onclick="go('worker')">Entrar como carpintero</button>
+    </section>
+
+    <section class="screen" id="home">
+      <header><div><small>Hola, cliente</small><h2>¿Qué necesitas?</h2></div><span class="avatar">👤</span></header>
+      <div class="card hero"><h3>Solicita un carpintero</h3><p>Encuentra, compara y contrata en minutos.</p><button onclick="go('request')">Solicitar servicio</button></div>
+      <div class="grid">
+        <div class="mini">🪑<b>Muebles</b></div><div class="mini">🚪<b>Puertas</b></div><div class="mini">🔧<b>Reparación</b></div><div class="mini">📐<b>A medida</b></div>
+      </div>
+      <nav><button onclick="go('home')">Inicio</button><button onclick="go('nearby')">Buscar</button><button onclick="go('status')">Estado</button></nav>
+    </section>
+
+    <section class="screen" id="request">
+      <button class="back" onclick="go('home')">←</button><h2>Solicitar trabajo</h2>
+      <label>Tipo de servicio</label><select><option>Reparación de mueble</option><option>Instalación</option><option>Trabajo a medida</option></select>
+      <label>Ubicación</label><input value="Santiago Centro" />
+      <label>Descripción</label><textarea>Necesito reparar una puerta de clóset y ajustar bisagras.</textarea>
+      <div class="upload">📷 Agregar foto del problema</div>
+      <button onclick="go('nearby')">Buscar carpinteros cercanos</button>
+    </section>
+
+    <section class="screen" id="nearby">
+      <button class="back" onclick="go('request')">←</button><h2>Carpinteros cercanos</h2>
+      <div class="map">📍 Mapa zona cercana</div>
+      <div class="worker" onclick="go('profile')"><b>Carlos Muñoz</b><span>⭐ 4.9 · 1.2 km · $18.000 estimado</span></div>
+      <div class="worker"><b>Jorge Pérez</b><span>⭐ 4.7 · 2.0 km · $20.000 estimado</span></div>
+      <div class="worker"><b>Felipe Rojas</b><span>⭐ 4.8 · 2.5 km · $22.000 estimado</span></div>
+    </section>
+
+    <section class="screen" id="profile">
+      <button class="back" onclick="go('nearby')">←</button><div class="profile"><div class="bigavatar">🧰</div><h2>Carlos Muñoz</h2><p>Carpintero verificado · ⭐ 4.9</p></div>
+      <div class="card"><b>Especialidad</b><p>Muebles, puertas, instalación y reparaciones rápidas.</p></div>
+      <div class="card"><b>Precio transparente</b><p>Visita + reparación básica desde $18.000.</p></div>
+      <button onclick="go('chat')">Contratar y abrir chat</button>
+    </section>
+
+    <section class="screen" id="chat">
+      <button class="back" onclick="go('profile')">←</button><h2>Chat interno</h2>
+      <div class="chat"><p class="msg other">Hola, puedo ir hoy a las 17:00.</p><p class="msg me">Perfecto, es para reparar una puerta.</p><p class="msg other">Voy con herramientas y presupuesto claro.</p></div>
+      <input placeholder="Escribe un mensaje..." />
+      <button onclick="go('status')">Confirmar trabajo</button>
+    </section>
+
+    <section class="screen" id="status">
+      <button class="back" onclick="go('home')">←</button><h2>Seguimiento</h2>
+      <div class="timeline"><p>✅ Solicitud enviada</p><p>✅ Carpintero aceptó</p><p>🟠 Servicio en proceso</p><p>⚪ Pago y evaluación</p></div>
+      <button onclick="go('payment')">Finalizar y pagar</button>
+    </section>
+
+    <section class="screen" id="payment">
+      <button class="back" onclick="go('status')">←</button><h2>Pago y evaluación</h2>
+      <div class="card total"><span>Total</span><b>$18.000</b></div>
+      <button>Confirmar pago</button>
+      <h3>Califica el servicio</h3><div class="stars">⭐ ⭐ ⭐ ⭐ ⭐</div>
+      <textarea placeholder="Deja un comentario...">Rápido, claro y confiable.</textarea>
+      <button onclick="go('home')">Enviar evaluación</button>
+    </section>
+
+    <section class="screen" id="worker">
+      <button class="back" onclick="go('login')">←</button><h2>Panel carpintero</h2>
+      <div class="card"><b>Nueva solicitud</b><p>Reparación de puerta · Santiago Centro · 1.2 km</p><button onclick="go('chat')">Aceptar trabajo</button></div>
+      <div class="card"><b>Ganancias de hoy</b><p>$36.000</p></div>
+      <div class="card"><b>Calificación</b><p>⭐ 4.9 basada en 82 servicios</p></div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
